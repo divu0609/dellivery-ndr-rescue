@@ -77,3 +77,5 @@ python -m backend.eval_harness
 docker build -t dellivery-ndr-rescue .
 docker run -p 8000:8000 -e ENABLE_EVAL_HOOKS=true dellivery-ndr-rescue
 ```
+
+For platforms that detect a root-level FastAPI app, use `main:app` as the application entrypoint (or `uvicorn main:app --host 0.0.0.0 --port 8000` as the start command).
