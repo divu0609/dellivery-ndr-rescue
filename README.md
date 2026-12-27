@@ -79,3 +79,7 @@ docker run -p 8000:8000 -e ENABLE_EVAL_HOOKS=true dellivery-ndr-rescue
 ```
 
 For platforms that detect a root-level FastAPI app, use `main:app` as the application entrypoint (or `uvicorn main:app --host 0.0.0.0 --port 8000` as the start command).
+
+## Vercel Deployment
+
+Import this GitHub repository into Vercel with the repository root as the project root. Vercel uses `main:app` for FastAPI and builds the React frontend during deployment. Set `DATABASE_PATH` to `/tmp/dellivery.db` in the Vercel project environment variables; Vercel's local filesystem is temporary, so SQLite data may be lost between function instances or deployments. Use a managed persistent database before handling real operations.
